@@ -97,13 +97,15 @@ test("accents and curly quotes are removed before searching", async () => {
   const sent = calls.filter((c) => c.url.endsWith("/run")).map((c) => JSON.parse(c.init.body).run_input_variables.wine_query);
   assert.deepEqual(sent, ["2020 Domaine Prieure Roch Ladoix Le Cloud", "2011 Vina d'Oeuf Grosse Smorg"]);
 });
-test("score trend: yearly when there is enough, every score when not, nothing for a couple", () => {
+test("score trend: yearly line across years, every score within one year, nothing for a couple", () => {
   const at = (year, scores) => scores.map((score, i) => ({ tasting_date: year + "-0" + (i + 1) + "-01", score }));
   const five = [90, 91, 92, 93, 95];
   const big = scoreTrend([...at(2026, five), ...at(2025, five), ...at(2024, five), ...at(2023, five), ...at(2022, [96]), { tasting_date: null, score: 80 }, { tasting_date: "2021-01-01", score: null }]);
   assert.equal(big.type, "yearly"); assert.deepEqual(big.points.map((p) => p.year), [2022, 2023, 2024, 2025, 2026]);
   assert.deepEqual(big.points[4], { year: 2026, average: 92.2, count: 5 });
-  const small = scoreTrend([...at(2026, five), ...at(2025, five), ...at(2024, five)]);
-  assert.equal(small.type, "scores"); assert.equal(small.points.length, 15); assert.equal(small.points[0].date, "2024-01-01");
+  const small = scoreTrend([...at(2026, [90, 91]), ...at(2023, [94])]);
+  assert.deepEqual(small, { type: "yearly", points: [{ year: 2023, average: 94, count: 1 }, { year: 2026, average: 90.5, count: 2 }] });
+  const oneYear = scoreTrend(at(2026, five));
+  assert.equal(oneYear.type, "scores"); assert.equal(oneYear.points.length, 5); assert.equal(oneYear.points[0].date, "2026-01-01");
   assert.equal(scoreTrend(at(2026, [90, 91])), null); assert.equal(scoreTrend(undefined), null);
 });

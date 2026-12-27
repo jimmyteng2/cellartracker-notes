@@ -1,7 +1,5 @@
-// Score trend for the chart: yearly averages when there are enough scores, otherwise every score.
+// Score trend for the chart: a line of yearly averages, or every score when they all fall in one year.
 
-const SOLID_YEAR = 5; // scores a year needs to count as solid
-const MIN_SOLID_YEARS = 4;
 const MIN_SCORES = 3;
 
 export function scoreTrend(allNotes) {
@@ -20,6 +18,6 @@ export function scoreTrend(allNotes) {
     average: Math.round((scores.reduce((a, b) => a + b, 0) / scores.length) * 10) / 10,
     count: scores.length,
   }));
-  if (years.filter((y) => y.count >= SOLID_YEAR).length >= MIN_SOLID_YEARS) return { type: "yearly", points: years };
+  if (years.length > 1) return { type: "yearly", points: years };
   return { type: "scores", points: scored.map((n) => ({ date: n.tasting_date, score: n.score })) };
 }

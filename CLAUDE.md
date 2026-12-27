@@ -31,7 +31,7 @@ Errors: 400 bad input, 401 bad token, 429 rate limit, 502 lookup failed, 503 Cel
 
 ## Things to know
 
-- Matching is strict: every word typed must be in the wine name, and the vintage must be the same. "Chateau" and "Domaine" are ignored. Typos and non-vintage wines fail.
+- Matching is strict: every word typed must be in the wine name, and the vintage must be the same. "Chateau" is ignored; "Domaine" is not. Typos and non-vintage wines fail.
 - CellarTracker search returns nothing for accented text, so accents are removed first.
 - The Worker depends on these workflow outputs: all_notes, notes_loaded, note_count, wine_id, matched_wine_name.
 - Summaries are saved for up to 30 days, until a new note appears. They use up to 100 written notes.
@@ -41,6 +41,6 @@ Errors: 400 bad input, 401 bad token, 429 rate limit, 502 lookup failed, 503 Cel
 
 ## Ideas not built
 
-Label partial matches "Closest match", support non-vintage wines, save results for a day, add a daily cap per person.
+Ignore "Domaine" when matching, label partial matches "Closest match", support non-vintage wines, save results for a day, add a daily cap per person.
 
 Before pushing to main, run npm test. Never commit tokens, API keys or tokens.txt.

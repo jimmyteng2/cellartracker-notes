@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cellartracker-notes",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "observability": { "enabled": true },
+  "vars": {
+    "WORKFLOW_ID": "9a963bc5-937c-4799-bb41-6bc3b0d9c7c8",
+    "VAULT_USER_ID": "dce42a28-8077-46c6-842a-10241cac3dce"
+  },
+  "ai": { "binding": "AI" },
+  // Saved summaries, so repeat lookups don't use the AI allowance
+  "kv_namespaces": [{ "binding": "SUMMARIES", "id": "bf43f59650ea46e5809ec0697be4d1bd" }],
+  // 10 lookups per person per minute
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+}

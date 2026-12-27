@@ -1,0 +1,13 @@
+{
+  "name": "cellartracker-notes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "token": "node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
